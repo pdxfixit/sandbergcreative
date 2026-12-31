@@ -33,6 +33,7 @@ python3 -m http.server 8742 --directory web
 
 ## Deploy
 
-Every push to `main` deploys through `.github/workflows/deploy.yml` (the flarepress action),
-which checks the live site serves the new commit. From the Mac: `just push ~/src/sandbergcreative/site`
+A push to `main` deploys through `.github/workflows/deploy.yml` (the flarepress action),
+which checks the live site serves the new commit. A push that touches only docs, art or
+tools (the workflow's `paths-ignore`) doesn't deploy. From the Mac: `just push ~/src/sandbergcreative/site`
 in flarepress.
