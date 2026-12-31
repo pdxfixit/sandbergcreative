@@ -1,5 +1,5 @@
 # sandbergcreative.net on Cloudflare: one Worker serving web/ as static files, no code.
-# Deployed by flarepress (github.com/pdxfixit/flarepress): on every push to main by
+# Deployed by flarepress (github.com/pdxfixit/flarepress): on a push to main by
 # .github/workflows/deploy.yml, or from the Mac with `just push <this folder>`.
 # The Worker name is the one the old redirect to pdxfixit.com used, so the first
 # deploy replaces that Worker on the same Custom Domains instead of clashing with it.

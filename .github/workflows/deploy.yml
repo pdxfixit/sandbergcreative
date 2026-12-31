@@ -1,5 +1,6 @@
-# Every push to main is deployed to https://sandbergcreative.net by the flarepress
-# action: check, gate, stamp, wrangler deploy, verify.
+# A push to main is deployed to https://sandbergcreative.net by the flarepress action
+# (check, gate, stamp, wrangler deploy, verify), except one that touches only the files
+# in paths-ignore below.
 #
 # Secrets: CLOUDFLARE_API_TOKEN (this zone only: Zone → Workers Routes: Edit, DNS: Edit,
 # Zone: Read; Account → Workers Scripts: Edit) and CLOUDFLARE_ACCOUNT_ID.
@@ -7,6 +8,15 @@ name: deploy
 on:
   push:
     branches: [main]
+    # Pushes that touch only these don't deploy: none of them ships or takes part in the deploy.
+    # A path not listed deploys, so a new file is never missed.
+    paths-ignore:
+      - README.md
+      - .gitignore
+      - '.claude/**'
+      - 'art/**'
+      - 'docs/**'
+      - 'tools/**'
   workflow_dispatch:
 permissions:
   contents: read
